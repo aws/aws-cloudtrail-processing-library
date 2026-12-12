@@ -45,6 +45,13 @@ public class BasicPollQueueInfo implements ProgressInfo{
         return polledMessageCount;
     }
 
+    /**
+     * @param polledMessageCount The number of messages returned by the poll.
+     */
+    public void setSuccessPolledMessageCount(int polledMessageCount) {
+        this.polledMessageCount = polledMessageCount;
+    }
+
     @Override
     public String toString() {
         return String.format("{isSuccess: %s, polledMessageCount: %s}", isSuccess, polledMessageCount);

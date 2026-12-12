@@ -112,7 +112,8 @@ public class SqsManager {
      */
     public List<Message> pollQueue() {
         boolean success = false;
-        ProgressStatus pollQueueStatus = new ProgressStatus(ProgressState.pollQueue, new BasicPollQueueInfo(0, success));
+        BasicPollQueueInfo pollQueueInfo = new BasicPollQueueInfo(0, success);
+        ProgressStatus pollQueueStatus = new ProgressStatus(ProgressState.pollQueue, pollQueueInfo);
         final Object reportObject = progressReporter.reportStart(pollQueueStatus);
 
         ReceiveMessageRequest request = ReceiveMessageRequest.builder()
@@ -128,6 +129,7 @@ public class SqsManager {
 
             ReceiveMessageResponse result = sqsClient.receiveMessage(request);
             sqsMessages = result.messages();
+            pollQueueInfo.setSuccessPolledMessageCount(sqsMessages.size());
             logger.info("Polled " + sqsMessages.size() + " sqs messages from " + config.getSqsUrl());
 
             success = true;
